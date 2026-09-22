@@ -128,16 +128,34 @@ would be a tax on the only person who has to type it.
 
 ---
 
-## Anima 3.8B v1.1 is not safe to merge here
+## Anima 3.8B v1.1 is refused
 
 **Use the plain Anima 3.8B instead** — the one that pairs with the native
 Qwen3 0.6B text encoder.
 
-Anima 3.8B **v1.1** carries an extra Semantic Connector that Forge Neo has no
-support for. The connector is dropped when the file is loaded, *before any merge
-begins*, so the saved result would be missing it.
+Anima 3.8B **v1.1** carries an extra Semantic Connector v2 that Forge Neo has no
+support for. Forge drops it when the file is opened, *before any merge begins*,
+so the merge would read a model the file does not describe and save a result
+missing the part that made it different — silently, with nothing to show what
+was lost.
 
-Nothing warns about this yet. It is on the list.
+Merge Studio blocks it, in any of the three model slots, with a message naming
+what it found and how many tensors it accounts for.
+
+### How it is detected
+
+By structure, not by file name. The two files side by side:
+
+| | Tensors |
+| :--- | ---: |
+| `Anima-3.8B.safetensors` | 1168 |
+| `Anima-3.8B-v1.1.safetensors` | 1358 |
+
+The 1358 are a strict superset — there is no key the plain model has that v1.1
+lacks — and all 190 extra ones sit under a single segment, `anima_v2_connector`.
+That segment is the signal, matched wherever it appears in a key, so a
+republished finetune that carries the sub-module under `model.diffusion_model.`
+instead of `net.` is caught the same way, whatever it is called.
 
 ## See also
 

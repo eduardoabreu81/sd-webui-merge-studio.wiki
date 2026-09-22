@@ -11,6 +11,11 @@ first and compare what the Inspector reports.
 want a self-contained file, use **UNet Only** instead of AIO. See
 [AIO Checkpoints](AIO-Checkpoints).
 
+**"carries a component Forge Neo cannot load"** — the checkpoint in that slot
+bundles a sub-module Forge drops on load, so the merge could not preserve it.
+Today that means Anima 3.8B v1.1's Semantic Connector v2; see
+[Anima 3.8B v1.1](#anima-38b-v11) below.
+
 **A LoRA was refused by name** — LoHa, LoKr, OFT, GLoRA and DoRA cannot be
 stacked, and LoRAs from different Anima generations do not share block indices.
 See [LoRA Tools](LoRA-Tools).
@@ -63,14 +68,16 @@ only the diffusion model.
 
 ### Anima 3.8B v1.1
 
-**Do not merge it here.** It carries an extra Semantic Connector that Forge Neo
-has no support for. The connector is dropped when the file is loaded, before any
-merge begins, and the saved result would be missing it.
+**The merge is refused,** and the message names the Semantic Connector v2 and
+its 190 tensors. Forge Neo has no support for it and drops it when the file is
+opened, before any merge begins, so the saved result would be missing it.
 
 Use the plain **Anima 3.8B** — the one that pairs with the native Qwen3 0.6B
 text encoder.
 
-Nothing warns about this yet.
+The refusal is triggered by the sub-module itself, not the file name, so a
+model republished from v1.1 under another name is refused too. See
+[Anima Merges](Anima-Merges).
 
 ### Quantized VAEs
 
