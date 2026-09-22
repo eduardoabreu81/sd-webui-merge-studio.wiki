@@ -1,0 +1,14 @@
+**[Home](Home)**
+
+- [Merge Modes](Merge-Modes)
+- [Anima Merges](Anima-Merges)
+- [AIO Checkpoints](AIO-Checkpoints)
+- [LoRA Tools](LoRA-Tools)
+- [Recipes and Inspector](Recipes-and-Inspector)
+- [Quantization and Formats](Quantization-and-Formats)
+- [Troubleshooting](Troubleshooting)
+
+---
+
+[Repository](https://github.com/eduardoabreu81/sd-webui-merge-studio) ·
+[Issues](https://github.com/eduardoabreu81/sd-webui-merge-studio/issues)
