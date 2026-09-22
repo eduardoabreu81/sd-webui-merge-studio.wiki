@@ -24,3 +24,13 @@ Merge Studio is built for
 [Forge Neo](https://github.com/Haoming02/sd-webui-forge-classic/tree/neo) and
 follows the model support Forge Neo provides. If Forge Neo cannot load a file,
 Merge Studio cannot process it either — that is a deliberate limit, not a gap.
+
+---
+
+<div align="center">
+
+Made with ❤️ for the Stable Diffusion community
+
+**[Repository](https://github.com/eduardoabreu81/sd-webui-merge-studio)** • **[Report Bug](https://github.com/eduardoabreu81/sd-webui-merge-studio/issues)** • **[☕ Ko-fi](https://ko-fi.com/eduardoabreu81)**
+
+</div>

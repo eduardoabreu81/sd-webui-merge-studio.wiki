@@ -11,4 +11,5 @@
 ---
 
 [Repository](https://github.com/eduardoabreu81/sd-webui-merge-studio) ·
-[Issues](https://github.com/eduardoabreu81/sd-webui-merge-studio/issues)
+[Issues](https://github.com/eduardoabreu81/sd-webui-merge-studio/issues) ·
+[☕ Ko-fi](https://ko-fi.com/eduardoabreu81)
