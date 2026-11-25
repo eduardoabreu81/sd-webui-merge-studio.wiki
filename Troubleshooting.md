@@ -45,6 +45,15 @@ save their seed in the recipe.
 reported a mismatch, the checkpoint still saved, but that LoRA may have been
 skipped.
 
+**A W4A8 or W6A8 build is bigger than expected.** Layers whose input width is
+not divisible by 64 stay at full precision in these formats; the console says
+how many. See [Quantization and Formats](Quantization-and-Formats#which-layers-are-quantized).
+
+**I started the wrong job.** **Cancel**, next to the button, stops a merge, bake
+or conversion and saves nothing. It takes effect at the next step, so a model
+that is still loading finishes loading first; once the file is being written it
+can no longer be cancelled.
+
 ---
 
 ## The saved checkpoint does not load on its own

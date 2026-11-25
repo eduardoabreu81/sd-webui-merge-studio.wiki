@@ -12,8 +12,19 @@ On the Checkpoint Merge tab, under **Bake LoRA(s) into Checkpoint**.
 
 - Bake up to **10 LoRAs** into one checkpoint.
 - Set an individual strength for each one.
+- **Paste a prompt** with `<lora:name:weight>` tags to fill the rows: each tag
+  is matched by name, then by alias, ignoring case, and the ones that match
+  nothing are listed.
 - Keep the original VAE, remove it, or bake a custom VAE.
 - Available LoRA trigger declarations are preserved in the saved model recipe.
+
+The LoRA dropdowns show each LoRA's **real name and architecture** next to its
+filename (`Detail Tweaker XL · v2.0 · xl`), taken from the CivitAI sidecar files
+next to it or from the name its trainer gave it. Recipes still store the
+filename.
+
+LoRAs are baked in **float32**, so small changes are not rounded away on the
+way into a BF16 or quantized checkpoint.
 
 Baking uses Forge Neo's own LoRA loading path, so whatever Forge can apply at
 generation time is what gets baked.
@@ -28,7 +39,8 @@ generation time is what gets baked.
 
 On its own tab. Combine up to six LoRAs into a single adapter.
 
-Give each LoRA its own weight; a **negative weight subtracts** it.
+Give each LoRA its own weight; a **negative weight subtracts** it. The merge
+runs in float32, like baking.
 
 ### Exact by default
 

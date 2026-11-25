@@ -13,9 +13,9 @@ is not what you expected.
 | **[Merge Modes](Merge-Modes)** | The six modes, their formulas, which models each one needs, and the DARE seed. |
 | **[Anima Merges](Anima-Merges)** | Cross-generation merges, inserted blocks, Blend vs Delta, and per-layer weight rules. |
 | **[AIO Checkpoints](AIO-Checkpoints)** | Self-contained checkpoints: the component rows, what each architecture needs, and how validation works. |
-| **[LoRA Tools](LoRA-Tools)** | Baking LoRAs into a checkpoint, and merging several LoRAs into one adapter. |
+| **[LoRA Tools](LoRA-Tools)** | Baking LoRAs into a checkpoint (also from a pasted prompt), and merging several LoRAs into one adapter. |
 | **[Recipes and Inspector](Recipes-and-Inspector)** | What a recipe stores, portable recipes, and reading merges made in other tools. |
-| **[Quantization and Formats](Quantization-and-Formats)** | Output precisions, what cannot be converted, and the Quant Format Doctor. |
+| **[Quantization and Formats](Quantization-and-Formats)** | Output precisions from FP32 to W4A8, which layers each architecture keeps at full precision, what cannot be converted, and the Quant Format Doctor. |
 | **[Troubleshooting](Troubleshooting)** | Known traps, refusals explained, and what to check first. |
 
 ## Scope
