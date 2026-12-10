@@ -6,6 +6,7 @@
 - [LoRA Tools](LoRA-Tools)
 - [Recipes and Inspector](Recipes-and-Inspector)
 - [Quantization and Formats](Quantization-and-Formats)
+- [HTTP API](HTTP-API)
 - [Troubleshooting](Troubleshooting)
 
 ---

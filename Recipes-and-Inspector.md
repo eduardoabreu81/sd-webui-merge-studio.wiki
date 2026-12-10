@@ -34,6 +34,18 @@ What it reports:
 - **LoRA and LyCORIS formats**, recognized by structure rather than filename.
 - **Raw safetensors metadata**, when you need more detail than the summary.
 
+### Architecture in every saved file
+
+Every file Merge Studio writes — merges, bakes, conversions, merged and
+extracted LoRAs — records its architecture in its metadata, by the same name
+Forge's detector gives it (MOSS-Image, Krea 2, Qwen-Image 2.1, Anima and the
+rest). Two fields are written: `architecture`, the readable name, and
+`modelspec.architecture`, a standard id other tools read. A merged LoRA records
+it when every LoRA that went in agrees on one family.
+
+An **extracted LoRA** also records which two checkpoints it is the difference
+of, and the Inspector shows them on its card.
+
 ### Reading merges made elsewhere
 
 A checkpoint merged in another tool — or built in ComfyUI — records its own
@@ -69,3 +81,4 @@ callout: the evidence is usually real and simply undocumented.
 
 - **[AIO Checkpoints](AIO-Checkpoints)** — what validation adds to the report
 - **[Merge Modes](Merge-Modes)** — the methods the inspector names
+- **[HTTP API](HTTP-API)** — running a saved recipe from a script

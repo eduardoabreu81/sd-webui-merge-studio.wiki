@@ -1,8 +1,8 @@
 # LoRA Tools
 
-Two separate things: baking LoRAs **into a checkpoint**, and merging several
-LoRAs **into one LoRA**. They live on different tabs because they produce
-different kinds of file.
+Three separate things: baking LoRAs **into a checkpoint**, merging several
+LoRAs **into one LoRA**, and **extracting a LoRA** from a finetune. They live on
+different tabs because they produce different kinds of file.
 
 ---
 
@@ -69,6 +69,46 @@ LoRAs targeting different Anima generations are also refused: their block
 indices do not line up, and the cross-generation remap is a checkpoint feature,
 not a LoRA one. See [Anima Merges](Anima-Merges).
 
+---
+
+## Extracting a LoRA from a finetune
+
+On the **Extract LoRA** tab. Pick the model a tune **started from** and the
+**tuned** result; what comes out is a LoRA that reproduces the change, at a
+fraction of the size.
+
+- **Rank** (64 by default) decides how much of the difference is kept. Higher
+  keeps more and takes more disk.
+- **Conv rank** (16) is used only by SD 1.5 and SDXL.
+- **Difference floor**: a layer that moved less than this share of its own
+  weight is left out instead of adding noise.
+- **Compute on** Auto, GPU or CPU. The work is many SVDs: on CPU, expect minutes
+  to tens of minutes.
+
+Before anything runs, a panel shows what would be extracted: how many layers the
+two models share, which ones differ in shape, and the file name it will use. The
+LoRA is saved in your LoRA folder.
+
+### What is refused, and why
+
+- **Quantized checkpoints.** Both sides must be FP32, FP16 or BF16: a
+  difference between quantized weights is rounding noise, not the finetune.
+- **Two different architectures**, as named by Forge's own detector.
+- **The same file on both sides**: the difference would be empty.
+
+The extracted LoRA records its architecture and which two checkpoints it is the
+difference of; the Inspector shows both. See
+[Recipes and Inspector](Recipes-and-Inspector).
+
+---
+
+## Progress
+
+Baking, merging and extracting all show a progress bar on the page, and one
+progress line in the Forge console that redraws in place, instead of a line per
+layer.
+
 ## See also
 
 - **[Recipes and Inspector](Recipes-and-Inspector)** — reading a LoRA's format and metadata
+- **[HTTP API](HTTP-API)** — running these from a script
