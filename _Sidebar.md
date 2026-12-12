@@ -8,6 +8,7 @@
 - [Quantization and Formats](Quantization-and-Formats)
 - [HTTP API](HTTP-API)
 - [Troubleshooting](Troubleshooting)
+- [Changelog](Changelog)
 
 ---
 
