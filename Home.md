@@ -18,6 +18,7 @@ is not what you expected.
 | **[Quantization and Formats](Quantization-and-Formats)** | Output precisions from FP32 to W4A8, which layers each architecture keeps at full precision, what cannot be converted, and the Quant Format Doctor. |
 | **[HTTP API](HTTP-API)** | Starting merges, bakes, conversions and LoRA jobs from a script or an AI assistant: every route and field. |
 | **[Troubleshooting](Troubleshooting)** | Known traps, refusals explained, and what to check first. |
+| **[Changelog](Changelog)** | What each version brought |
 
 ## Scope
 
