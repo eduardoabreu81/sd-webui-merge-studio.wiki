@@ -91,8 +91,12 @@ LoRA is saved in your LoRA folder.
 
 ### What is refused, and why
 
-- **Quantized checkpoints.** Both sides must be FP32, FP16 or BF16: a
-  difference between quantized weights is rounding noise, not the finetune.
+- **Quantized checkpoints**, unless you allow them. Use FP32, FP16 or BF16 on
+  both sides when you can. For a model that only exists as **FP8 or INT8**, turn
+  on **Allow FP8 and INT8 checkpoints**: INT8 comes close to full precision, while
+  FP8 can lose a subtle finetune. Layers that changed no more than the rounding
+  are left out, and the result says how many. Other quantized formats are always
+  refused.
 - **Two different architectures**, as named by Forge's own detector.
 - **The same file on both sides**: the difference would be empty.
 

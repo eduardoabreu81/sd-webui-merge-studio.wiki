@@ -78,13 +78,14 @@ was validated, and so on.
 
 | Route | Returns |
 | :--- | :--- |
-| `GET /info` | Version, the six merge modes with what each needs, every option with key and label, and the fields each action accepts. |
+| `GET /info` | Version, the merge modes with what each needs, every option with key and label, and the fields each action accepts. |
 | `GET /models` | Checkpoints, LoRAs, VAEs and modules. Add `?refresh=true` to rescan the folders first. |
 | `GET /inspect?name=...` | What the Inspector shows for a checkpoint, LoRA, text encoder or VAE, as JSON. `&kind=checkpoint`, `lora` or `module` narrows the search. |
 | `GET /components?primary=...` | For an AIO: the text encoders and VAE this checkpoint needs, and which installed files fit each slot. |
 | `GET /recipes` | Saved recipe names. |
 | `GET /recipes/{name}` | One recipe, as saved. |
 | `GET /diagnose?name=...` | The Quant Format Doctor's diagnosis of a checkpoint. |
+| `GET /test-merges` | Test merges waiting for a decision. |
 
 ---
 
@@ -106,11 +107,14 @@ was validated, and so on.
 | `primary` | required | Model A. |
 | `secondary` | | Model B, for every mode except `no_interpolation`. |
 | `tertiary` | | Model C, for the modes that use it (see `GET /info`). |
-| `mode` | `weighted_sum` | `no_interpolation`, `weighted_sum`, `add_difference`, `sum_twice`, `similarity_add_difference`, `dare`. See [Merge Modes](Merge-Modes). |
+| `mode` | `weighted_sum` | `no_interpolation`, `weighted_sum`, `add_difference`, `sum_twice`, `similarity_add_difference`, `dare`, `trim_difference`, `low_rank_difference`, `cosine_a`, `cosine_b`, `multi_sum`. See [Merge Modes](Merge-Modes). |
 | `multiplier` | `0.5` | |
 | `beta` | `0.5` | The second slider, for the modes that have one. |
 | `seed` | `0` | DARE only. |
-| `block_weights` | | Per-layer rules for Anima, as typed on the page. See [Anima Merges](Anima-Merges). |
+| `rank` | `64` | Low-Rank Difference only. |
+| `share_a`, `share_b` | `1` | Multi Sum only: the shares of Model A and Model B. |
+| `extra_models` | | Multi Sum only: `[{"checkpoint": "...", "share": 1}]`, up to 6. |
+| `block_weights` | | Per-block rules, as typed on the page. See [Merge Modes](Merge-Modes#per-block-weights). |
 | `anima_extend_ratio` | `0` | Cross-generation Anima merges. |
 | `anima_extend_rule` | `blend` | `blend` or `delta`. |
 | `save_mode` | `unet_only` | `unet_only` or `full` (AIO). |
@@ -125,11 +129,18 @@ was validated, and so on.
 | `save_metadata`, `add_merge_recipe` | `true` | |
 | `device` | `auto` | `auto`, `gpu` or `cpu`. |
 | `output_name` | required | |
+| `test` | `false` | Saves a [test merge](Merge-Modes#test-merge), to be kept or discarded. |
 | `overwrite` | `false` | |
 | `recipe` | | A saved recipe's name. Its settings are used, and any field you also send replaces the recipe's value. |
 
 A recipe is matched by file names only here. The hash check the page does when
 it loads a recipe is not run.
+
+## POST /test-merges/keep and /test-merges/discard
+
+Send `{"name": "my-mix-TEST.safetensors"}`, as listed by `GET /test-merges`.
+**Keep** gives the file its final name and **discard** deletes it. Both answer at
+once, without a job, and only accept files that a test merge wrote.
 
 ## POST /bake
 
@@ -167,6 +178,7 @@ LoRAs into a checkpoint, without merging.
 | `conv_rank` | `16` | SD 1.5 and SDXL only. |
 | `dtype` | `BF16` | `BF16`, `F16` or `F32`. |
 | `device` | `auto` | `auto`, `gpu` or `cpu`. |
+| `allow_quantized` | `false` | Accepts FP8 and INT8 checkpoints. See [LoRA Tools](LoRA-Tools). |
 | `min_diff` | as on the page | Modules that moved less than this share of their weight are left out. |
 | `output_name` | from the two model names | |
 | `overwrite` | `false` | |

@@ -10,8 +10,8 @@ is not what you expected.
 
 | Page | What is in it |
 | :--- | :--- |
-| **[Merge Modes](Merge-Modes)** | The six modes, their formulas, which models each one needs, and the DARE seed. |
-| **[Anima Merges](Anima-Merges)** | Cross-generation merges, inserted blocks, Blend vs Delta, and per-layer weight rules. |
+| **[Merge Modes](Merge-Modes)** | The eleven modes and their formulas, Multi Sum, per-block weights, and the test merge. |
+| **[Anima Merges](Anima-Merges)** | Cross-generation merges, inserted blocks, Blend vs Delta, and the LLM adapter. |
 | **[AIO Checkpoints](AIO-Checkpoints)** | Self-contained checkpoints: the component rows, what each architecture needs, and how validation works. |
 | **[LoRA Tools](LoRA-Tools)** | Baking LoRAs into a checkpoint (also from a pasted prompt), merging several LoRAs into one adapter, and extracting a LoRA from a finetune. |
 | **[Recipes and Inspector](Recipes-and-Inspector)** | What a recipe stores, portable recipes, and reading merges made in other tools. |

@@ -1,8 +1,7 @@
 # Anima Merges
 
-Anima is the one family with rules of its own, for two reasons: its generations
-have different block counts, and it is the family where weighting individual
-layers is supported.
+Anima is the one family with rules of its own, because its generations have
+different block counts.
 
 ---
 
@@ -93,38 +92,37 @@ bestluner-create, whose block maps were verified to agree with Forge Neo's.
 
 ---
 
+## The LLM adapter
+
+Every Anima checkpoint carries an LLM adapter, the part that turns the prompt
+into what the image model reads. It merges together with the image model, in every
+mode and in both save modes, at the Multiplier.
+
+Before v0.9.0 a UNet Only merge always kept Model A's adapter. Repeating an older
+recipe can therefore give a slightly different file. How much depends on the pair:
+`anima_baseV10` and `Anima-3.8B` have different adapters, while
+`Anima-2.9B-preview-v1` has the same one as `Anima-3.8B`.
+
+---
+
 ## Weighting some layers differently
 
-A merge normally applies the same multiplier to the whole model. For Anima
-checkpoints you can override that for a range of layers — which is how you keep
-one model's composition while taking another's style.
-
-Write one rule per line, naming the layers, the parts of them it applies to, and
-the weight:
+You can override the Multiplier for chosen layers, which is how you keep one
+model's composition while taking another's style:
 
 ```text
 L05-L09:self_attn.q_proj self_attn.k_proj:0.08
 L15-L27:mlp.layer1:0.50
 ```
 
-The syntax is `L<start>-L<end>:<module> <module>:<weight>`, and the ranges are
-inclusive at both ends.
+This is no longer only for Anima. The syntax, the names each model uses and how
+overlapping rules work are in
+[Merge Modes](Merge-Modes#per-block-weights).
 
-- Anything no rule names merges at the **Multiplier**.
-- Where two rules overlap, **the later one wins**.
-- The editor shows which layers each rule ends up touching, so you can check it
-  before merging.
-- Rules can be **imported from a checkpoint** that already carries them.
-
-Ten rules in one merge is ordinary, several of them overlapping, which is why a
-recipe written this way is unreadable as text and gets resolved and drawn
-instead. The strip under the editor is drawn by the same code that draws a
-downloaded checkpoint's recipe — so what you see before merging is what the
-finished file will show.
-
-The syntax is not ours: it is what the tools producing these checkpoints already
-write. Adopting it is interoperability; a second syntax meaning the same thing
-would be a tax on the only person who has to type it.
+Rules can be **imported from a checkpoint** that already carries them. The syntax
+is the one other tools write into these checkpoints, so a recipe made elsewhere
+works here as it is, and the strip under the rules is drawn by the same code that
+draws a downloaded checkpoint's recipe.
 
 ---
 

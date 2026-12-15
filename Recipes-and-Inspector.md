@@ -9,6 +9,7 @@ A recipe is the complete merge setup, saved as JSON.
 - Kept inside the extension, in its own `recipes/` folder.
 - Records the **components of an AIO**, so the same composition can be rebuilt.
 - Records the **DARE seed**, so a random merge stays reproducible.
+- Records every model of a **Multi Sum** and its share.
 
 ### Portable recipes
 
@@ -29,7 +30,8 @@ What it reports:
 
 - **Architecture and embedded components** — what is inside, under which
   namespace, and whether this architecture will actually read it.
-- **Merge lineage** — the method, parent hashes, and proportions.
+- **Merge lineage** — the method, parent hashes, and proportions, including every
+  model of a Multi Sum.
 - **Baked LoRAs** and available trigger declarations.
 - **LoRA and LyCORIS formats**, recognized by structure rather than filename.
 - **Raw safetensors metadata**, when you need more detail than the summary.

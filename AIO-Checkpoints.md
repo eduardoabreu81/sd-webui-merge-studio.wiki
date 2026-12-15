@@ -25,6 +25,13 @@ that component *and* Forge can actually read it.
 **Nothing is filled in for you.** The Additional Modules configured in Forge are
 never used here — what goes into the file is what you picked.
 
+**The same files open every model in the merge.** If you keep Model A's own
+component and another model has none of its own, the merge stops before loading
+anything and says which one. Pick a file for that row instead.
+
+**Each row has its own precision.** A row left at *Same as component source*
+follows the text encoder and VAE formats of the tab.
+
 **Every row has to be filled.** Leave one empty and the merge is blocked with a
 message naming it. If you did not want a self-contained file, use **UNet Only**.
 
@@ -84,6 +91,10 @@ This matters more than it sounds. A checkpoint can contain a perfectly good
 encoder stored under a namespace its own architecture never reads — Forge
 ignores it and quietly falls back to whatever is configured, so the file *looks*
 self-contained and is not. Reopening is the only way to tell the two apart.
+
+> AIO merges with chosen components only work from **v0.9.0** on. Earlier versions
+> stopped with *"Components were selected but no component plan was built for
+> them."*
 
 If the file does not reopen on its own it is **kept**, marked **Not validated**,
 and the reasons are listed. It is still a usable checkpoint; it just needs its
