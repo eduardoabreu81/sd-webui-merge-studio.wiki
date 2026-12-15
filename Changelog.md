@@ -2,6 +2,19 @@
 
 See also the [releases](https://github.com/eduardoabreu81/sd-webui-merge-studio/releases).
 
+## v0.9.0 - Working AIO, Multi Sum and New Merge Modes
+
+- **AIO checkpoints work** - saving a merge as AIO with a chosen text encoder or VAE always stopped with an error. Merge Studio now builds the file and confirms that it opens on its own. An Anima checkpoint saved with its text encoder, by a merge, a LoRA bake or a conversion, also keeps it where Forge reads it
+- **Multi Sum** - average up to eight models in one merge, each with its own share. The page shows the percentage each one will have in the finished file, and recipes save all of them
+- **Four new merge modes** - **Trim Difference** adds only the biggest changes, **Low-Rank Difference** only the main ones, and the two **Cosine Sum** modes blend by how alike the models are, protecting Model A or favoring Model B
+- **Test merge** - try a mix before you keep it. It is saved with `-TEST` in its name, and after generating with it you press **Keep** or **Discard**
+- **Per-block weights for more models** - now for Krea 2 (including its text fusion stage), SDXL and SD 1.5, not only Anima. A rule that would do nothing on the chosen model is refused with the names that work
+- **Extract a LoRA from FP8 and INT8 files** - turn on **Allow FP8 and INT8 checkpoints**. INT8 comes close to full precision, while FP8 can lose a subtle finetune
+- **Anima merges include the LLM adapter** - the part that prepares the prompt for the image model was always copied from Model A in UNet Only files. Repeating an older Anima recipe can therefore give a slightly different file
+- **Nothing is overwritten by accident** - merging, baking, converting or repairing into a name that already exists is refused instead of replacing the file
+
+The new merge modes, Multi Sum, the test merge, per-block weights for more models and LoRA extraction from quantized files were proposed by [@Omega-prixel](https://github.com/Omega-prixel) ([#1](https://github.com/eduardoabreu81/sd-webui-merge-studio/issues/1)). Thank you!
+
 ## v0.8.0 - HTTP API and Named Outputs
 
 - **Control Merge Studio over HTTP** - with Forge started with `--api`, merges, bakes, conversions, LoRA extraction, LoRA merges and repairs can be started from a script or an AI assistant. Each one runs as a background job you can follow and stop, one at a time and never during an image generation. Saved recipes can be run as they are. See the [HTTP API](HTTP-API) wiki page
