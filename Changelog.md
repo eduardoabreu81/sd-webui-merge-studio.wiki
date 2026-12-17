@@ -2,6 +2,14 @@
 
 See also the [releases](https://github.com/eduardoabreu81/sd-webui-merge-studio/releases).
 
+## v0.10.0 - Runs On reForge
+
+- **Runs on reForge** - the same install now also works on [reForge](https://github.com/Panchovix/stable-diffusion-webui-reForge) (Panchovix, Gradio 6): merging, converting, LoRA baking, LoRA tools, the Inspector and the Doctor. It writes the diffusion model only; AIO files still need Forge Neo. No reForge file is changed
+- **Conversions run on the GPU** - each layer is quantized on the graphics card, one at a time, so the model itself does not have to fit. On our test card (A40), converting Anima to W4A8 went from 206 to 20 seconds. A layer that does not fit is done on the CPU, and **Device → CPU** keeps everything there. The file can differ slightly from one made on the CPU, with the same precision
+- **Extracted LoRAs are closer to the finetune** - extraction used to trim the strongest 1% of each layer, which is what the finetune changed most. It no longer does, unless you tick **Limit the strongest values (0.99)**. LoRAs you already extracted do not change
+- **SDXL converts to INT8 ConvRot** - it always stopped with `Regular Hadamard size must be a power of 4, got 128`. Other models with layers of that width are fixed too, also for W4A8 and W6A8
+- **Krea 2 models at different scales merge evenly** - a file that came out of a long chain of merges can store part of its attention tens of times larger, and it took over the merge without a word. Those parts are now brought to Model A's scale first. Ordinary files are not touched. Found by [@Omega-prixel](https://github.com/Omega-prixel) ([#1](https://github.com/eduardoabreu81/sd-webui-merge-studio/issues/1)), thank you!
+
 ## v0.9.0 - Working AIO, Multi Sum and New Merge Modes
 
 - **AIO checkpoints work** - saving a merge as AIO with a chosen text encoder or VAE always stopped with an error. Merge Studio now builds the file and confirms that it opens on its own. An Anima checkpoint saved with its text encoder, by a merge, a LoRA bake or a conversion, also keeps it where Forge reads it

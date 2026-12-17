@@ -165,6 +165,7 @@ LoRAs into a checkpoint, without merging.
 | `checkpoint` | required |
 | `format` | required, anything but `same` |
 | `save_mode` | `unet_only` |
+| `device` | `auto`: each layer is quantized on the GPU, one at a time. `cpu` keeps it all on the CPU |
 | `output_name` | required |
 | `overwrite` | `false` |
 
@@ -179,6 +180,7 @@ LoRAs into a checkpoint, without merging.
 | `dtype` | `BF16` | `BF16`, `F16` or `F32`. |
 | `device` | `auto` | `auto`, `gpu` or `cpu`. |
 | `allow_quantized` | `false` | Accepts FP8 and INT8 checkpoints. See [LoRA Tools](LoRA-Tools). |
+| `limit` | `false` | Trims the strongest 1% of each layer, as up to 0.9.0. See [LoRA Tools](LoRA-Tools). |
 | `min_diff` | as on the page | Modules that moved less than this share of their weight are left out. |
 | `output_name` | from the two model names | |
 | `overwrite` | `false` | |

@@ -7,6 +7,7 @@
 - [Recipes and Inspector](Recipes-and-Inspector)
 - [Quantization and Formats](Quantization-and-Formats)
 - [HTTP API](HTTP-API)
+- [Merge Studio on reForge](reForge)
 - [Troubleshooting](Troubleshooting)
 - [Changelog](Changelog)
 

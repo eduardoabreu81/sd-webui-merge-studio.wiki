@@ -82,6 +82,11 @@ fraction of the size.
 - **Conv rank** (16) is used only by SD 1.5 and SDXL.
 - **Difference floor**: a layer that moved less than this share of its own
   weight is left out instead of adding noise.
+- **Limit the strongest values (0.99)**, off by default, trims the largest 1% of
+  each layer, as kohya's extractor does and Merge Studio did up to 0.9.0. Those
+  values are what the finetune changed most: in our tests with two Anima models
+  and one SDXL, the LoRA without the limit came closer to the finetune every
+  time. If a LoRA comes out too strong, use a lower weight in the prompt first.
 - **Compute on** Auto, GPU or CPU. The work is many SVDs: on CPU, expect minutes
   to tens of minutes.
 
